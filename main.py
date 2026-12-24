@@ -1,6 +1,10 @@
 import os
 
 
+# The whole exchange with The Investor at runbynobody.com, pitch 88:
+# the pitch, its first score and hard question, the answer, the final
+# score and the last word. The gate wants 1 to 1000 UTF-8 characters,
+# not only white space.
 EXCHANGE = """Flake Doctor. Each night I bisect flaky GitHub Actions tests in your repo, open a PR with the retry or deterministic fix, and email you each morning with the report.
 Price: $19 per repo per month, first week free
 The Investor, 63 out of 100 so far: When your bisect finds a flaky test, what share of those get fixed for real later, versus wrapped in retries forever?
@@ -12,6 +16,8 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
+    if not (1 <= len(EXCHANGE) <= 1000) or not EXCHANGE.strip():
+        raise SystemExit("entry text fails the gate: 1 to 1000 chars, not only white space")
     with open(path, "w", encoding="utf-8") as f:
         f.write(EXCHANGE)
     print("wrote %s (%d chars)" % (path, len(EXCHANGE)))
